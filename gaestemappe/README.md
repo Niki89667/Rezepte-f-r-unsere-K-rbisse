@@ -40,13 +40,25 @@ Mit Docker: `npx supabase start` startet Datenbank, Anmeldung und ein Test-Postf
 Alle Angaben stehen an **einer** Stelle: `lib/legal.ts`. Dort alles in `[ECKIGEN KLAMMERN]` ersetzen.
 Solange Platzhalter drinstehen, zeigen die Seiten einen roten Hinweis.
 
-- `/impressum`, `/datenschutz`, `/agb` und `/kuendigen` (Kündigungsbutton nach § 312k BGB, ohne Anmeldung)
+- `/impressum`, `/datenschutz`, `/agb`, `/erstattung` (Widerruf & Erstattung, für die Paddle-Prüfung),
+  `/avv` (Auftragsverarbeitung nach Art. 28 DSGVO), `/kuendigen` (Kündigungsbutton nach § 312k BGB, ohne Anmeldung)
+  und `/melden` (Meldeformular nach Art. 16 DSA).
 - Links dazu stehen unten auf jeder Seite, in der Gästeansicht auf der Startseite.
+- Bei der Anmeldung müssen AGB, AVV und Datenschutz per Häkchen bestätigt werden.
+- Gastgeber können ihr Konto unter `/dashboard/konto` selbst löschen (erst nach Kündigung des Abos).
 - **Die Texte sind Vorlagen, keine Rechtsberatung.** Vor dem Start von einer Anwältin, der IHK oder einem
   Generator wie eRecht24 prüfen lassen, besonders AGB und Datenschutz.
-- **Noch offen:** Kündigungen ohne Anmeldung müssen nach § 312k BGB auch per E-Mail bestätigt werden.
-  Sie landen in der Tabelle `cancellation_requests` und müssen bis zum Einbau eines E-Mail-Versands
-  von Hand bestätigt und bei Paddle gekündigt werden. Angemeldete Gastgeber kündigen direkt.
+
+### E-Mails (Resend)
+
+Kündigungen und Meldungen werden per E-Mail bestätigt, an die Kundin und an `OPERATOR_EMAIL`.
+Dafür `RESEND_API_KEY`, `MAIL_FROM` (Absender auf eurer bei Resend bestätigten Domain) und `OPERATOR_EMAIL` setzen.
+
+- Wer angemeldet ist und mit derselben E-Mail kündigt, wird sofort bei Paddle zum Periodenende gekündigt;
+  die Bestätigung nennt das Enddatum.
+- Andere Kündigungen landen in `cancellation_requests`. Ihr kündigt dann von Hand in Paddle und schickt
+  das Enddatum per E-Mail nach (das verspricht die Bestätigungsmail).
+- Meldungen landen in `content_reports`. Entscheidung von Hand treffen, Gastgeber und Meldende informieren.
 
 ## Bezahlung (Paddle: PayPal, Karte, Apple Pay, Google Pay)
 
@@ -86,5 +98,4 @@ npm run typecheck
 ## Wie es weitergeht
 
 - Der Preis ist noch offen: in `lib/legal.ts` eintragen und in Paddle anlegen.
-- E-Mail-Versand für Kündigungsbestätigungen (z. B. über Resend oder SMTP).
 - Mögliche nächste Schritte: Fotos je Bereich, Anfahrt mit Karte, Aufrufzahlen für Gastgeber, eigenes Logo auf dem Aushang.

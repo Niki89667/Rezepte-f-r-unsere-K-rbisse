@@ -37,10 +37,12 @@ export default function Agb() {
         ein kostenpflichtiges Abo nötig: {L.price} Der Preis vor dem Kauf wird im Bestellvorgang angezeigt.
       </p>
       <p>
-        Bestellung und Bezahlung erfolgen über unseren Wiederverkäufer Paddle.com Market Limited („Paddle“). Paddle ist
-        Verkäufer des Abos und übernimmt den Kundenservice für Bestellungen und Zahlungen. Für den Kauf gelten zusätzlich die
+        Den Vertrag über die Nutzung von {L.product} schließt ihr mit uns. Das kostenpflichtige Abo kauft ihr bei unserem
+        Wiederverkäufer Paddle.com Market Limited („Paddle“, Merchant of Record). Paddle ist Verkäufer des Abos und übernimmt
+        den Kundenservice für Bestellungen, Zahlungen, Rechnungen und Erstattungen. Für den Kauf gelten zusätzlich die
         Käuferbedingungen von Paddle, einschließlich der dort beschriebenen Widerrufsrechte für Verbraucher. Bezahlt werden kann
-        mit den im Bestellvorgang angebotenen Zahlungsarten, zum Beispiel PayPal oder Kreditkarte.
+        mit den im Bestellvorgang angebotenen Zahlungsarten, zum Beispiel PayPal oder Kreditkarte. Hinweise zu Widerruf und
+        Erstattung stehen unter <Link href="/erstattung">Widerruf &amp; Erstattung</Link>.
       </p>
 
       <h2>§ 5 Laufzeit und Kündigung</h2>
@@ -48,7 +50,7 @@ export default function Agb() {
         Das Abo läuft monatlich und verlängert sich jeweils um einen Monat, wenn es nicht gekündigt wird. Ihr könnt jederzeit zum
         Ende des laufenden Monats kündigen, im Gastgeber-Bereich unter „Abo“ oder ohne Anmeldung über{" "}
         <Link href="/kuendigen">Verträge hier kündigen</Link>. Bereits bezahlte Zeiträume werden nicht anteilig erstattet,
-        soweit kein gesetzliches Widerrufsrecht besteht. Nach Ende des Abos bleibt die erste angelegte Wohnung kostenlos
+        soweit kein gesetzliches Widerrufsrecht besteht; das Widerrufsrecht für Verbraucher bleibt unberührt. Nach Ende des Abos bleibt die erste angelegte Wohnung kostenlos
         erreichbar; die Gästeseiten weiterer Wohnungen werden deaktiviert, aber nicht gelöscht.
       </p>
       <p>
@@ -63,27 +65,40 @@ export default function Agb() {
           Inhalte dürfen nicht rechtswidrig sein, keine Rechte Dritter verletzen und keine personenbezogenen Daten von Gästen
           enthalten.
         </li>
-        <li>
-          Wir dürfen Inhalte sperren, wenn sie offensichtlich rechtswidrig sind oder wir einen begründeten Hinweis darauf
-          erhalten. Wir informieren euch darüber.
-        </li>
       </ul>
 
-      <h2>§ 7 Haftung</h2>
+      <h2>§ 7 Umgang mit gemeldeten Inhalten</h2>
+      <p>
+        Inhalte, die jemand über <Link href="/melden">Inhalt melden</Link> oder per E-Mail als rechtswidrig meldet, prüfen wir
+        von Hand; automatisierte Entscheidungen treffen wir nicht. Ist ein Inhalt offensichtlich rechtswidrig oder verstößt er
+        gegen § 6, können wir ihn oder die betroffene Gästemappe sperren. Wir teilen euch die Sperre mit einer Begründung mit.
+        Ihr könnt dagegen per E-Mail an {L.email} Einwände erheben; wir prüfen die Entscheidung dann erneut. Der Rechtsweg
+        bleibt offen.
+      </p>
+
+      <h2>§ 8 Auftragsverarbeitung</h2>
+      <p>
+        Soweit ihr in eure Gästemappen personenbezogene Daten Dritter eintragt (zum Beispiel Kontaktdaten von Hausmeister oder
+        Reinigung), verarbeiten wir diese in eurem Auftrag nach dem <Link href="/avv">Vertrag zur Auftragsverarbeitung</Link>,
+        der Bestandteil dieser Bedingungen ist.
+      </p>
+
+      <h2>§ 9 Haftung</h2>
       <p>
         Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und
         nach dem Produkthaftungsgesetz. Bei leichter Fahrlässigkeit haften wir nur bei Verletzung wesentlicher Vertragspflichten
-        und begrenzt auf den vorhersehbaren, vertragstypischen Schaden. Im Übrigen ist die Haftung ausgeschlossen.
+        und begrenzt auf den vorhersehbaren, vertragstypischen Schaden. Wesentliche Vertragspflichten sind Pflichten, deren
+        Erfüllung die Durchführung des Vertrags erst ermöglicht und auf deren Einhaltung ihr vertrauen dürft. Im Übrigen ist die Haftung ausgeschlossen.
       </p>
 
-      <h2>§ 8 Änderungen</h2>
+      <h2>§ 10 Änderungen</h2>
       <p>
-        Wir können diese Bedingungen mit Wirkung für die Zukunft ändern, wenn es dafür einen sachlichen Grund gibt. Wir
-        informieren euch mindestens sechs Wochen vorher per E-Mail. Widersprecht ihr nicht innerhalb dieser Frist, gelten die
-        neuen Bedingungen; darauf weisen wir in der Mitteilung hin. Bei Widerspruch könnt ihr zum Änderungszeitpunkt kündigen.
+        Änderungen dieser Bedingungen werden nur wirksam, wenn ihr ihnen ausdrücklich zustimmt, zum Beispiel per Klick im
+        Gastgeber-Bereich. Stimmt ihr nicht zu, läuft der Vertrag zu den bisherigen Bedingungen weiter; unser Kündigungsrecht
+        nach § 5 bleibt unberührt.
       </p>
 
-      <h2>§ 9 Schlussbestimmungen</h2>
+      <h2>§ 11 Schlussbestimmungen</h2>
       <p>
         Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Bei Verbrauchern gilt diese Rechtswahl nur, soweit dadurch
         nicht der Schutz zwingender Vorschriften des Staates entzogen wird, in dem sie ihren gewöhnlichen Aufenthalt haben.

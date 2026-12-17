@@ -132,6 +132,7 @@ export default function GuestView(props: { name: string; guide: Guide; lang: Lan
             <nav className="guest-legal" aria-label="Rechtliches">
               <a href="/impressum">Impressum</a>
               <a href="/datenschutz">Datenschutz</a>
+              <a href="/melden">Inhalt melden</a>
             </nav>
           </>
         )}

@@ -31,10 +31,13 @@ export default function KuendigenPage() {
             </ul>
             <p>
               {state.done.direct
-                ? "Euer Abo ist gekündigt und endet zum Ende des bezahlten Zeitraums."
+                ? `Euer Abo ist gekündigt und endet ${state.done.endsAt ? "am " + new Date(state.done.endsAt).toLocaleDateString("de-DE") : "zum Ende des bezahlten Zeitraums"}.`
                 : "Wir bearbeiten die Kündigung und bestätigen sie euch per E-Mail mit dem Datum, zu dem der Vertrag endet."}
             </p>
-            <p className="muted small">Bitte speichert oder druckt diese Seite als Nachweis.</p>
+            <p className="muted small">
+              {state.done.mailed ? `Eine Bestätigung haben wir an ${state.done.email} geschickt. ` : ""}
+              Bitte speichert oder druckt diese Seite als Nachweis.
+            </p>
           </div>
         ) : (
           <form action={action} className="card stack">

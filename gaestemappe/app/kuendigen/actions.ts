@@ -3,9 +3,11 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { currentUser } from "@/lib/supabase/server";
 import { cancelSubscription } from "@/lib/paddle";
+import { cancellationConfirmation, sendMail } from "@/lib/mail";
+import { LEGAL } from "@/lib/legal";
 
 export type CancelState = {
-  done?: { at: string; name: string; email: string; contract: string; timing: string; direct: boolean };
+  done?: { at: string; name: string; email: string; contract: string; timing: string; direct: boolean; mailed: boolean; endsAt: string | null };
   error?: string;
 };
 
@@ -32,9 +34,11 @@ export async function submitCancellation(_prev: CancelState, form: FormData): Pr
   // Angemeldete Gastgeber mit Abo: direkt bei Paddle kündigen.
   let direct = false;
   const { user } = await currentUser();
-  if (user) {
-    const { data: sub } = await db.from("subscriptions").select("paddle_subscription_id, status").eq("owner_id", user.id).maybeSingle();
+  let endsAt: string | null = null;
+  if (user && user.email?.toLowerCase() === email.toLowerCase()) {
+    const { data: sub } = await db.from("subscriptions").select("paddle_subscription_id, status, current_period_end").eq("owner_id", user.id).maybeSingle();
     if (sub && sub.status !== "canceled") {
+      endsAt = sub.current_period_end;
       try {
         await cancelSubscription(sub.paddle_subscription_id);
         direct = true;
@@ -44,5 +48,19 @@ export async function submitCancellation(_prev: CancelState, form: FormData): Pr
       }
     }
   }
-  return { done: { at: data.created_at, name, email, contract, timing, direct } };
+  // Bestätigung in Textform an die kündigende Person (§ 312k Abs. 4 BGB) und Info an uns.
+  const text = cancellationConfirmation({ name, contract, timing, at: new Date(data.created_at), direct, endsAt, product: LEGAL.product, provider: LEGAL.provider });
+  const mailed = await sendMail({ to: email, subject: `Bestätigung eurer Kündigung bei ${LEGAL.product}`, text }).catch(() => false);
+  if (process.env.OPERATOR_EMAIL) {
+    await sendMail({
+      to: process.env.OPERATOR_EMAIL,
+      subject: `Neue Kündigung${direct ? " (bereits bei Paddle gekündigt)" : " – bitte bearbeiten"}`,
+      text: `${text}
+
+E-Mail: ${email}
+Grund: ${reason || "-"}`,
+      replyTo: email,
+    }).catch(() => false);
+  }
+  return { done: { at: data.created_at, name, email, contract, timing, direct, mailed, endsAt } };
 }

@@ -26,6 +26,13 @@ export default function Impressum() {
         Telefon: {L.phone}
       </p>
 
+      {L.register && (
+        <>
+          <h2>Registereintrag</h2>
+          <p>{L.register}</p>
+        </>
+      )}
+
       {L.vatId && (
         <>
           <h2>Umsatzsteuer-ID</h2>
@@ -33,13 +40,17 @@ export default function Impressum() {
         </>
       )}
 
-      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p>{L.contentResponsible}</p>
+      {L.contentResponsible && (
+        <>
+          <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+          <p>{L.contentResponsible}</p>
+        </>
+      )}
 
       <h2>Inhalte der Gastgeber</h2>
       <p>
-        Die Inhalte der einzelnen Gästemappen stellen die jeweiligen Gastgeber ein und verantworten sie selbst. Hinweise auf
-        rechtswidrige Inhalte nehmen wir unter {L.email} entgegen (Kontaktstelle nach Art. 11 und 12 der Verordnung (EU)
+        Die Inhalte der einzelnen Gästemappen stellen die jeweiligen Gastgeber ein und verantworten sie selbst. Rechtswidrige Inhalte
+        könnt ihr über <a href="/melden">Inhalt melden</a> oder unter {L.email} melden (Kontaktstelle nach Art. 11 und 12 der Verordnung (EU)
         2022/2065, Digital Services Act). Kommunikation ist auf Deutsch und Englisch möglich.
       </p>
 

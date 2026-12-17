@@ -72,3 +72,30 @@ describe("isNewer", () => {
     expect(isNewer("2026-12-17T12:00:00Z", "2026-12-17T11:00:00Z")).toBe(true);
   });
 });
+
+import { cancellationConfirmation, sendMail } from "./mail";
+
+describe("Kündigungsbestätigung", () => {
+  it("enthält Datum, Uhrzeit und Art der Kündigung", () => {
+    const text = cancellationConfirmation({
+      name: "Erika", contract: "Abo 3 Wohnungen", timing: "ordentlich",
+      at: new Date("2026-12-17T11:49:00Z"), direct: false, product: "Gästemappe", provider: "Muster GbR",
+    });
+    expect(text).toContain("17. Dezember 2026 um 12:49 Uhr");
+    expect(text).toContain("Ordentliche Kündigung");
+    expect(text).toContain("Abo 3 Wohnungen");
+  });
+  it("verschickt ohne Schlüssel nichts", async () => {
+    let called = false;
+    const ok = await sendMail({ to: "a@b.de", subject: "x", text: "y" }, (async () => { called = true; return new Response("{}"); }) as unknown as typeof fetch, {});
+    expect(ok).toBe(false);
+    expect(called).toBe(false);
+  });
+  it("schickt an Resend, wenn eingerichtet", async () => {
+    let body: Record<string, unknown> = {};
+    const f = (async (_u: string, init: RequestInit) => { body = JSON.parse(init.body as string); return new Response("{}"); }) as unknown as typeof fetch;
+    const ok = await sendMail({ to: "a@b.de", subject: "Betreff", text: "Text" }, f, { RESEND_API_KEY: "k", MAIL_FROM: "x@y.de" });
+    expect(ok).toBe(true);
+    expect(body.to).toEqual(["a@b.de"]);
+  });
+});

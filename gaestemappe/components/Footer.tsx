@@ -6,7 +6,9 @@ export default function Footer() {
       <Link href="/impressum">Impressum</Link>
       <Link href="/datenschutz">Datenschutz</Link>
       <Link href="/agb">AGB</Link>
+      <Link href="/erstattung">Widerruf &amp; Erstattung</Link>
       <Link href="/kuendigen">Verträge hier kündigen</Link>
+      <Link href="/melden">Inhalt melden</Link>
     </footer>
   );
 }

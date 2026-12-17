@@ -19,14 +19,17 @@ export default function LoginPage() {
             <label htmlFor="email">E-Mail-Adresse</label>
             <input id="email" name="email" type="email" autoComplete="email" required />
           </div>
+          <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontWeight: 500, fontSize: 15 }}>
+            <input type="checkbox" name="terms" required style={{ width: 20, height: 20, flex: "none", marginTop: 2 }} />
+            <span>
+              Ich akzeptiere die <a href="/agb" target="_blank">AGB</a> und den <a href="/avv" target="_blank">Vertrag zur Auftragsverarbeitung</a>.
+              Hinweise zum Datenschutz stehen in der <a href="/datenschutz" target="_blank">Datenschutzerklärung</a>.
+            </span>
+          </label>
           {state.error && <div className="notice error" role="alert">{state.error}</div>}
           <button className="btn btn-dark" disabled={pending}>{pending ? "Sende …" : "Link schicken"}</button>
         </form>
       )}
-      <p className="muted small">
-        Mit der Anmeldung akzeptiert ihr unsere <a href="/agb">AGB</a>. Hinweise zum Datenschutz findet ihr in der{" "}
-        <a href="/datenschutz">Datenschutzerklärung</a>.
-      </p>
     </main>
     <Footer />
     </>

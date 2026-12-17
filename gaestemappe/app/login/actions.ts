@@ -8,6 +8,7 @@ export type LoginState = { ok?: boolean; error?: string };
 export async function sendMagicLink(_prev: LoginState, form: FormData): Promise<LoginState> {
   const email = String(form.get("email") ?? "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Bitte eine gültige E-Mail-Adresse eingeben." };
+  if (form.get("terms") !== "on") return { error: "Bitte bestätigt die AGB und den Vertrag zur Auftragsverarbeitung." };
   const h = await headers();
   const origin = h.get("origin") ?? `https://${h.get("host")}`;
   const supabase = await createClient();
