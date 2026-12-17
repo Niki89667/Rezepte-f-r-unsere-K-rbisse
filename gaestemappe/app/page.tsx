@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Footer from "@/components/Footer";
+import { LEGAL } from "@/lib/legal";
 
 export default function Home() {
   return (
@@ -29,7 +31,12 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <div className="card stack" style={{ gap: 6 }}>
+          <h2>Preis</h2>
+          <p>Eine Wohnung kostenlos. Jede weitere: {LEGAL.price} Monatlich kündbar. Bezahlen per PayPal, Karte, Apple Pay oder Google Pay.</p>
+        </div>
       </section>
+      <Footer />
     </main>
   );
 }

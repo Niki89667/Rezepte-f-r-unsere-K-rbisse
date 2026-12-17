@@ -35,21 +35,56 @@ Für den Betrieb eignet sich z. B. Vercel oder ein eigener Server mit `npm run b
 Mit Docker: `npx supabase start` startet Datenbank, Anmeldung und ein Test-Postfach
 (E-Mails unter http://127.0.0.1:54324). Die Schlüssel, die der Befehl ausgibt, in `.env.local` eintragen.
 
+## Rechtstexte (Impressum, Datenschutz, AGB)
+
+Alle Angaben stehen an **einer** Stelle: `lib/legal.ts`. Dort alles in `[ECKIGEN KLAMMERN]` ersetzen.
+Solange Platzhalter drinstehen, zeigen die Seiten einen roten Hinweis.
+
+- `/impressum`, `/datenschutz`, `/agb` und `/kuendigen` (Kündigungsbutton nach § 312k BGB, ohne Anmeldung)
+- Links dazu stehen unten auf jeder Seite, in der Gästeansicht auf der Startseite.
+- **Die Texte sind Vorlagen, keine Rechtsberatung.** Vor dem Start von einer Anwältin, der IHK oder einem
+  Generator wie eRecht24 prüfen lassen, besonders AGB und Datenschutz.
+- **Noch offen:** Kündigungen ohne Anmeldung müssen nach § 312k BGB auch per E-Mail bestätigt werden.
+  Sie landen in der Tabelle `cancellation_requests` und müssen bis zum Einbau eines E-Mail-Versands
+  von Hand bestätigt und bei Paddle gekündigt werden. Angemeldete Gastgeber kündigen direkt.
+
+## Bezahlung (Paddle: PayPal, Karte, Apple Pay, Google Pay)
+
+Paddle verkauft das Abo als Wiederverkäufer ("Merchant of Record") und kümmert sich um Mehrwertsteuer,
+Rechnungen und Widerruf. Ihr bekommt monatlich eine Auszahlung.
+
+- Eine Wohnung ist kostenlos (`FREE_UNITS` in `lib/billing.ts`). Das Abo zählt **Wohnungen insgesamt**.
+- Ohne passendes Abo sind die Gästeseiten der neuesten Wohnungen deaktiviert (nicht gelöscht).
+- Gastgeber buchen, ändern die Anzahl und kündigen unter `/dashboard/abo`.
+
+Einrichten:
+1. Konto auf [paddle.com](https://www.paddle.com) anlegen, erst in der **Sandbox** testen.
+2. *Catalog › Products*: Produkt „Gästemappe“ mit einem **monatlichen Preis pro Wohnung** anlegen.
+3. *Checkout › Checkout settings*: **PayPal** und weitere Zahlungsarten einschalten, eure Adresse als freigegebene Domain eintragen.
+4. *Developer Tools › Authentication*: Client-Token und API-Schlüssel erstellen.
+5. *Developer Tools › Notifications*: Ziel `https://EURE-ADRESSE/api/paddle/webhook` mit den Ereignissen
+   `subscription.*` anlegen und das Geheimnis kopieren.
+6. Alles in `.env.local` eintragen (siehe `.env.example`), dazu `SUPABASE_SERVICE_ROLE_KEY`.
+7. Vor dem Live-Gang: Paddle prüft eure Webseite. Dafür müssen Preis, AGB, Datenschutz und Impressum sichtbar sein.
+
 ## Sicherheit
 
 - Gastgeber sehen und ändern nur ihre eigenen Wohnungen (Row Level Security in Postgres).
 - Gäste können die Tabelle nicht lesen. Sie bekommen über `get_guide` genau eine Mappe, und nur mit dem
   16-stelligen Zufallscode aus dem QR-Code. So lassen sich keine WLAN-Passwörter fremder Wohnungen abgreifen.
 - Alle Eingaben aus dem Editor werden auf dem Server geprüft und gekürzt (`normalizeGuide`).
+- Nachrichten von Paddle werden per Signatur geprüft. Gefälschte oder alte Nachrichten werden abgelehnt.
+- Abos und Kündigungen kann nur der Server schreiben. Gastgeber sehen nur ihr eigenes Abo.
 
 ## Tests
 
 ```
-npm test          # Logik: Übersetzung, Prüfung der Eingaben, Spracherkennung
+npm test          # Logik: Übersetzung, Eingaben, Spracherkennung, Paddle-Signatur, Abo-Grenzen
 npm run typecheck
 ```
 
 ## Wie es weitergeht
 
-- Preise und Bezahlung (z. B. Stripe) sind noch offen.
+- Der Preis ist noch offen: in `lib/legal.ts` eintragen und in Paddle anlegen.
+- E-Mail-Versand für Kündigungsbestätigungen (z. B. über Resend oder SMTP).
 - Mögliche nächste Schritte: Fotos je Bereich, Anfahrt mit Karte, Aufrufzahlen für Gastgeber, eigenes Logo auf dem Aushang.

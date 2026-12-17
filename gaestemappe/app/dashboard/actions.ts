@@ -12,11 +12,23 @@ import {
   type TargetLang,
 } from "@/lib/guide";
 import { translateGuide, translatorFromEnv } from "@/lib/translate";
+import { allowedUnits } from "@/lib/billing";
 
 async function requireUser() {
   const { supabase, user } = await currentUser();
   if (!user) redirect("/login");
   return supabase;
+}
+
+/** Wie viele Wohnungen hat der Gastgeber, und wie viele darf er aktiv haben? */
+export async function unitUsage() {
+  const { supabase, user } = await currentUser();
+  if (!user) redirect("/login");
+  const [{ count }, { data: sub }] = await Promise.all([
+    supabase.from("properties").select("id", { count: "exact", head: true }),
+    supabase.from("subscriptions").select("status, quantity").eq("owner_id", user.id).maybeSingle(),
+  ]);
+  return { used: count ?? 0, allowed: allowedUnits(sub) };
 }
 
 function cleanLangs(input: unknown): TargetLang[] {
@@ -27,6 +39,8 @@ export async function createProperty(form: FormData) {
   const supabase = await requireUser();
   const name = String(form.get("name") ?? "").trim().slice(0, 100);
   if (!name) return;
+  const { used, allowed } = await unitUsage();
+  if (used >= allowed) redirect("/dashboard/abo?mehr=1");
   const { data, error } = await supabase
     .from("properties")
     .insert({ name, guide: defaultGuide(), languages: ["en"] })

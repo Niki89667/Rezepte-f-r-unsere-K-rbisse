@@ -2,10 +2,12 @@
 
 import { useActionState } from "react";
 import { sendMagicLink, type LoginState } from "./actions";
+import Footer from "@/components/Footer";
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState<LoginState, FormData>(sendMagicLink, {});
   return (
+    <>
     <main className="page" style={{ maxWidth: 440 }}>
       <h1>Anmelden</h1>
       <p className="muted">Wir schicken dir einen Link per E-Mail. Ein Passwort brauchst du nicht.</p>
@@ -21,6 +23,12 @@ export default function LoginPage() {
           <button className="btn btn-dark" disabled={pending}>{pending ? "Sende …" : "Link schicken"}</button>
         </form>
       )}
+      <p className="muted small">
+        Mit der Anmeldung akzeptiert ihr unsere <a href="/agb">AGB</a>. Hinweise zum Datenschutz findet ihr in der{" "}
+        <a href="/datenschutz">Datenschutzerklärung</a>.
+      </p>
     </main>
+    <Footer />
+    </>
   );
 }
